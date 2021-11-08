@@ -19,7 +19,11 @@ use std::path::PathBuf;
 
 use log::error;
 use serde::{Deserialize, Deserializer};
+
+#[cfg(not(target_os = "fuchsia"))]
 use serde_yaml::Value;
+#[cfg(target_os = "fuchsia")]
+use serde_json::Value;
 
 mod colors;
 mod debug;
@@ -41,7 +45,7 @@ use crate::term::color::Rgb;
 pub const LOG_TARGET_CONFIG: &str = "alacritty_config";
 const MAX_SCROLLBACK_LINES: u32 = 100_000;
 
-pub type MockConfig = Config<HashMap<String, serde_yaml::Value>>;
+pub type MockConfig = Config<HashMap<String, Value>>;
 
 /// Top-level config type
 #[derive(Debug, PartialEq, Default, Deserialize)]

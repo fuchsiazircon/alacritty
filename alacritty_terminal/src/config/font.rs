@@ -1,5 +1,6 @@
 use std::fmt;
 
+#[cfg(not(target_os = "fuchsia"))]
 use font::Size;
 use log::error;
 use serde::de::Visitor;
@@ -8,6 +9,29 @@ use serde::{Deserialize, Deserializer};
 #[cfg(target_os = "macos")]
 use crate::config::DefaultTrueBool;
 use crate::config::{failure_default, Delta, LOG_TARGET_CONFIG};
+
+#[cfg(target_os = "fuchsia")]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Size(i16);
+
+#[cfg(target_os = "fuchsia")]
+impl Size {
+    /// Create a new `Size` from a f32 size in points
+    pub fn new(size: f32) -> Size {
+        Size((size * Size::factor()) as i16)
+    }
+
+    /// Scale factor between font "Size" type and point size
+    #[inline]
+    pub fn factor() -> f32 {
+        2.0
+    }
+
+    /// Get the f32 size in points
+    pub fn as_f32_pts(self) -> f32 {
+        f32::from(self.0) / Size::factor()
+    }
+}
 
 /// Font config
 ///
@@ -193,7 +217,10 @@ impl DeserializeSize for Size {
             }
         }
 
+        #[cfg(not(target_os = "fuchsia"))]
         let value = serde_yaml::Value::deserialize(deserializer)?;
+        #[cfg(target_os = "fuchsia")]
+        let value = serde_json::Value::deserialize(deserializer)?;
         let size = value
             .deserialize_any(NumVisitor::<D> { _marker: PhantomData })
             .map(|v| Size::new(v as _));

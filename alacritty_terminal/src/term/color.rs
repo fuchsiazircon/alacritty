@@ -74,7 +74,7 @@ impl<'de> Deserialize<'de> for Rgb {
         }
 
         // Return an error if the syntax is incorrect
-        let value = serde_yaml::Value::deserialize(deserializer)?;
+        let value = serde_json::Value::deserialize(deserializer)?;
 
         // Attempt to deserialize from struct form
         if let Ok(RgbDerivedDeser { r, g, b }) = RgbDerivedDeser::deserialize(value.clone()) {
@@ -87,7 +87,7 @@ impl<'de> Deserialize<'de> for Rgb {
             Err(err) => {
                 error!("Problem with config: {}; using color #000000", err);
                 Ok(Rgb::default())
-            },
+            }
         }
     }
 }
@@ -120,7 +120,7 @@ impl FromStr for Rgb {
                 if chars.next() != Some('x') {
                     return Err(());
                 }
-            },
+            }
             Some('#') => (),
             _ => return Err(()),
         }
@@ -199,7 +199,7 @@ impl List {
                 self[ansi::NamedColor::DimMagenta] = dim.magenta;
                 self[ansi::NamedColor::DimCyan] = dim.cyan;
                 self[ansi::NamedColor::DimWhite] = dim.white;
-            },
+            }
             None => {
                 trace!("Deriving dim colors from normal colors");
                 self[ansi::NamedColor::DimBlack] = colors.normal().black * 0.66;
@@ -210,7 +210,7 @@ impl List {
                 self[ansi::NamedColor::DimMagenta] = colors.normal().magenta * 0.66;
                 self[ansi::NamedColor::DimCyan] = colors.normal().cyan * 0.66;
                 self[ansi::NamedColor::DimWhite] = colors.normal().white * 0.66;
-            },
+            }
         }
     }
 

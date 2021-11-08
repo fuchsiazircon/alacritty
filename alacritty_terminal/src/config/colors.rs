@@ -46,7 +46,10 @@ fn deserialize_color_index<'a, D>(deserializer: D) -> ::std::result::Result<u8, 
 where
     D: Deserializer<'a>,
 {
+    #[cfg(not(target_os = "fuchsia"))]
     let value = serde_yaml::Value::deserialize(deserializer)?;
+    #[cfg(target_os = "fuchsia")]
+    let value = serde_json::Value::deserialize(deserializer)?;
     match u8::deserialize(value) {
         Ok(index) => {
             if index < 16 {

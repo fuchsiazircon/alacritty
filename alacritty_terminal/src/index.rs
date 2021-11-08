@@ -31,7 +31,7 @@ pub enum Side {
 }
 
 /// Index in the grid using row, column notation
-#[derive(Debug, Clone, Copy, Default, Eq, PartialEq, Serialize, Deserialize, PartialOrd)]
+#[derive(Debug, Clone, Copy, Default, Eq, PartialEq, PartialOrd)]
 pub struct Point<L = Line> {
     pub line: L,
     pub col: Column,

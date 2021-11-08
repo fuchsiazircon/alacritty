@@ -182,13 +182,13 @@ impl<T: GridCell + PartialEq + Copy> Grid<T> {
                     max((self.display_offset as isize) + count, 0isize) as usize,
                     self.history_size(),
                 );
-            },
+            }
             Scroll::PageUp => {
                 self.display_offset = min(self.display_offset + self.lines.0, self.history_size());
-            },
+            }
             Scroll::PageDown => {
                 self.display_offset -= min(self.display_offset, self.lines.0);
-            },
+            }
             Scroll::Top => self.display_offset = self.history_size(),
             Scroll::Bottom => self.display_offset = 0,
         }
@@ -275,7 +275,7 @@ impl<T: GridCell + PartialEq + Copy> Grid<T> {
                 _ => {
                     reversed.push(row);
                     continue;
-                },
+                }
             };
 
             // Remove wrap flag before appending additional cells
@@ -367,7 +367,7 @@ impl<T: GridCell + PartialEq + Copy> Grid<T> {
                     _ => {
                         new_raw.push(row);
                         break;
-                    },
+                    }
                 };
 
                 // Insert spacer if a wide char would be wrapped into the last column
@@ -708,11 +708,11 @@ impl<'a, T> Iterator for GridIterator<'a, T> {
                 self.cur.line -= 1;
                 self.cur.col = Column(0);
                 Some(&self.grid[self.cur.line][self.cur.col])
-            },
+            }
             _ => {
                 self.cur.col += Column(1);
                 Some(&self.grid[self.cur.line][self.cur.col])
-            },
+            }
         }
     }
 }
@@ -727,11 +727,11 @@ impl<'a, T> BidirectionalIterator for GridIterator<'a, T> {
                 self.cur.line += 1;
                 self.cur.col = num_cols - Column(1);
                 Some(&self.grid[self.cur.line][self.cur.col])
-            },
+            }
             _ => {
                 self.cur.col -= Column(1);
                 Some(&self.grid[self.cur.line][self.cur.col])
-            },
+            }
         }
     }
 }

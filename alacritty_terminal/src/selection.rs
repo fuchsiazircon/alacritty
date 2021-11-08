@@ -215,7 +215,7 @@ impl Selection {
                         && end.side == Side::Left
                         && (start.point.line == end.point.line)
                         && start.point.col + 1 == end.point.col)
-            },
+            }
             SelectionType::Block => {
                 let (start, end) = (self.region.start, self.region.end);
 
@@ -229,7 +229,7 @@ impl Selection {
                     || (end.point.col + 1 == start.point.col
                         && start.side == Side::Left
                         && end.side == Side::Right)
-            },
+            }
             SelectionType::Semantic | SelectionType::Lines => false,
         }
     }
@@ -483,11 +483,10 @@ mod test {
         let mut selection = Selection::simple(location, Side::Left);
         selection.update(location, Side::Right);
 
-        assert_eq!(selection.to_range(&term(1, 1)).unwrap(), SelectionRange {
-            start: location,
-            end: location,
-            is_block: false
-        });
+        assert_eq!(
+            selection.to_range(&term(1, 1)).unwrap(),
+            SelectionRange { start: location, end: location, is_block: false }
+        );
     }
 
     /// Test case of single cell selection.
@@ -501,11 +500,10 @@ mod test {
         let mut selection = Selection::simple(location, Side::Right);
         selection.update(location, Side::Left);
 
-        assert_eq!(selection.to_range(&term(1, 1)).unwrap(), SelectionRange {
-            start: location,
-            end: location,
-            is_block: false
-        });
+        assert_eq!(
+            selection.to_range(&term(1, 1)).unwrap(),
+            SelectionRange { start: location, end: location, is_block: false }
+        );
     }
 
     /// Test adjacent cell selection from left to right.
@@ -547,11 +545,14 @@ mod test {
         let mut selection = Selection::simple(Point::new(1, Column(1)), Side::Right);
         selection.update(Point::new(0, Column(1)), Side::Right);
 
-        assert_eq!(selection.to_range(&term(5, 2)).unwrap(), SelectionRange {
-            start: Point::new(1, Column(2)),
-            end: Point::new(0, Column(1)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(5, 2)).unwrap(),
+            SelectionRange {
+                start: Point::new(1, Column(2)),
+                end: Point::new(0, Column(1)),
+                is_block: false,
+            }
+        );
     }
 
     /// Test selection across adjacent lines.
@@ -570,11 +571,14 @@ mod test {
         selection.update(Point::new(1, Column(1)), Side::Right);
         selection.update(Point::new(1, Column(0)), Side::Right);
 
-        assert_eq!(selection.to_range(&term(5, 2)).unwrap(), SelectionRange {
-            start: Point::new(1, Column(1)),
-            end: Point::new(0, Column(1)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(5, 2)).unwrap(),
+            SelectionRange {
+                start: Point::new(1, Column(1)),
+                end: Point::new(0, Column(1)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -585,11 +589,14 @@ mod test {
         selection.update(Point::new(5, Column(1)), Side::Right);
         selection = selection.rotate(num_lines, num_cols, &(Line(0)..Line(num_lines)), 7).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(9, Column(0)),
-            end: Point::new(7, Column(4)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(9, Column(0)),
+                end: Point::new(7, Column(4)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -600,11 +607,14 @@ mod test {
         selection.update(Point::new(5, Column(1)), Side::Right);
         selection = selection.rotate(num_lines, num_cols, &(Line(0)..Line(num_lines)), 7).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(9, Column(0)),
-            end: Point::new(7, Column(3)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(9, Column(0)),
+                end: Point::new(7, Column(3)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -615,11 +625,14 @@ mod test {
         selection.update(Point::new(5, Column(1)), Side::Right);
         selection = selection.rotate(num_lines, num_cols, &(Line(0)..Line(num_lines)), 7).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(9, Column(0)),
-            end: Point::new(7, Column(3)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(9, Column(0)),
+                end: Point::new(7, Column(3)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -630,11 +643,14 @@ mod test {
         selection.update(Point::new(5, Column(1)), Side::Right);
         selection = selection.rotate(num_lines, num_cols, &(Line(0)..Line(num_lines)), 7).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(9, Column(2)),
-            end: Point::new(7, Column(3)),
-            is_block: true
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(9, Column(2)),
+                end: Point::new(7, Column(3)),
+                is_block: true
+            }
+        );
     }
 
     #[test]
@@ -650,11 +666,14 @@ mod test {
         let mut selection = Selection::simple(Point::new(0, Column(1)), Side::Left);
         selection.update(Point::new(0, Column(8)), Side::Right);
 
-        assert_eq!(selection.to_range(&term).unwrap(), SelectionRange {
-            start: Point::new(0, Column(0)),
-            end: Point::new(0, Column(9)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term).unwrap(),
+            SelectionRange {
+                start: Point::new(0, Column(0)),
+                end: Point::new(0, Column(9)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -692,11 +711,14 @@ mod test {
         selection =
             selection.rotate(num_lines, num_cols, &(Line(1)..Line(num_lines - 1)), 4).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(8, Column(0)),
-            end: Point::new(6, Column(3)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(8, Column(0)),
+                end: Point::new(6, Column(3)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -708,11 +730,14 @@ mod test {
         selection =
             selection.rotate(num_lines, num_cols, &(Line(1)..Line(num_lines - 1)), -5).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(3, Column(1)),
-            end: Point::new(1, Column(num_cols - 1)),
-            is_block: false,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(3, Column(1)),
+                end: Point::new(1, Column(num_cols - 1)),
+                is_block: false,
+            }
+        );
     }
 
     #[test]
@@ -724,10 +749,13 @@ mod test {
         selection =
             selection.rotate(num_lines, num_cols, &(Line(1)..Line(num_lines - 1)), 4).unwrap();
 
-        assert_eq!(selection.to_range(&term(num_cols, num_lines)).unwrap(), SelectionRange {
-            start: Point::new(8, Column(2)),
-            end: Point::new(6, Column(3)),
-            is_block: true,
-        });
+        assert_eq!(
+            selection.to_range(&term(num_cols, num_lines)).unwrap(),
+            SelectionRange {
+                start: Point::new(8, Column(2)),
+                end: Point::new(6, Column(3)),
+                is_block: true,
+            }
+        );
     }
 }
