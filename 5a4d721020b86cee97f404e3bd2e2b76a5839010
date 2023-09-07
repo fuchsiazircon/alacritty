@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53df66c3_3b5b582a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 61589
+      },
+      "writtenOn": "2023-09-07T15:48:31Z",
+      "side": 1,
+      "message": "Sorry for the delay!",
+      "revId": "5a4d721020b86cee97f404e3bd2e2b76a5839010",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
