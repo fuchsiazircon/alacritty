@@ -471,6 +471,9 @@ impl<'a, C> Iterator for RenderableCellsIter<'a, C> {
 }
 
 pub mod mode {
+    // Part of the code for the NONE case that's produced by the macro triggers the lint, but as a
+    // whole, the produced code is still correct.
+    #![allow(clippy::bad_bit_mask)] // TODO(b/303500202) Remove once addressed in bitflags.
     use bitflags::bitflags;
 
     bitflags! {
