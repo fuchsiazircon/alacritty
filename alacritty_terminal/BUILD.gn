@@ -31,7 +31,7 @@ term_sources = [
 
 term_deps = [
   "//third_party/rust_crates:base64",
-  "//third_party/rust_crates:bitflags",
+  "//third_party/rust_crates:bitflags-v1_3_2",
   "//third_party/rust_crates:log",
   "//third_party/rust_crates:serde",
   "//third_party/rust_crates:serde_json",
